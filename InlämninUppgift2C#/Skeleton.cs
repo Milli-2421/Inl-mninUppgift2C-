@@ -8,14 +8,13 @@ namespace InlämninUppgift2C_
 {
     public class Skeleton : Enemy
     {
-        public Skeleton(string name = "Skeleton", int maxHP = 30, int damage = 15, int goldreward = 10) : 
+        public Skeleton(string name = "Skeleton", int maxHP = 60, int damage = 30, int goldreward = 5) : 
             base(name, maxHP, damage, goldreward)
         {
         }
-        public override void Attack(Player player)
+        public override void Attack(Player player, int damage)
         {
-            Console.WriteLine($"{Name} swings its rusty sword at {player.Name}!");
-            player.TakeDamage(Damage); 
+            player.TakeDamage(damage);
         }
 
     }

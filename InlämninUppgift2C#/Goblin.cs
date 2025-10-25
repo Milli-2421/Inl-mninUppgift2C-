@@ -8,13 +8,13 @@ namespace InlämninUppgift2C_
 {
     public class Goblin : Enemy
     {
-        public Goblin(string name= "Goblin", int maxHP = 25, int damage = 11, int goldreward = 8) : base(name, maxHP, damage, goldreward)
+        public Goblin(string name= "Goblin", int maxHP = 70, int damage = 35, int goldreward = 8) 
+            : base(name, maxHP, damage, goldreward)
         {
         }
-        public override void Attack(Player player)
+        public override void Attack(Player player, int damage)
         {
-            Console.WriteLine($"{Name} jumps quickly at {player.Name} and bites!");
-            player.TakeDamage(Damage - 2);
+            player.TakeDamage(damage);
         }
 
     }

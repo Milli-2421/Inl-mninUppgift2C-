@@ -37,12 +37,12 @@ namespace InlämninUppgift2C_
             while (Playing)
 
             {
-                Console.Write("Enter your choice: ");
-                string input = Console.ReadLine();
+                Console.Write("Enter your choice: 1 to 6 \n");
+                string choice = Console.ReadLine();
 
-                if (!int.TryParse(input, out int Choose))
+                if (!int.TryParse(choice, out int Choose))
                 {
-                    Console.WriteLine("Invalid input! Please enter a number between 1 and 5.");
+                    Console.WriteLine("Invalid cohice! Please enter a number between 1 and 6.");
                     continue; 
                 }
 
@@ -62,12 +62,14 @@ namespace InlämninUppgift2C_
                         Status();
                         break;
                     case 5:
+                        player.ShowInventory();
+                        break;
+
+                       
+                    case 6:
                         Quit();
                         Playing = false;
-                        
-                        break;
-                    case 6:
-                        player.ShowInventory();
+
                         break;
 
                     default:
@@ -88,11 +90,12 @@ namespace InlämninUppgift2C_
             Console.WriteLine("[2] Rest");
             Console.WriteLine("[3] Loot");
             Console.WriteLine("[4] Status");
-            Console.WriteLine("[5] Quit");
-            Console.WriteLine("[6] Inventory");
-
-
+            Console.WriteLine("[5] Inventory");
+            Console.WriteLine("[6] Quit");
             Console.WriteLine("Choose");
+
+
+          
 
         }
 
@@ -107,20 +110,20 @@ namespace InlämninUppgift2C_
             {
                 enemy = new Goblin();
                 Console.WriteLine($"Your enemy is {enemy.Name}. {enemy.Name}  has {enemy.MaxHP} " +
-                    $"MaxHP, {enemy.Damage} damage and {enemy.GoldReward} as a gold reward that you can receive if you won the fight");
+                    $"MaxHP and {enemy.Damage} damage.");
             }
 
             else if (EnemeyChoice == 2)
             {
                 enemy = new Skeleton();
-                Console.WriteLine($"Your enemy is {enemy.Name}. {enemy.Name} has {enemy.MaxHP} " +
-                   $"MaxHP, {enemy.Damage} damage and {enemy.GoldReward} as a gold reward that you can receive if you won the fight");
+                Console.WriteLine($"Your enemy is {enemy.Name}. {enemy.Name}  has {enemy.MaxHP} " +
+                    $"MaxHP and {enemy.Damage} damage.");
             }
             else if (EnemeyChoice == 3)
             {
                 enemy = new Dragon();
-                Console.WriteLine($"your enemy is {enemy.Name}. {enemy.Name} has {enemy.MaxHP} " +
-                   $"MaxHP, {enemy.Damage} damage and {enemy.GoldReward} as a gold reward that you can receive if you won the fight");
+                Console.WriteLine($"Your enemy is {enemy.Name}. {enemy.Name}  has {enemy.MaxHP} " +
+                   $"MaxHP and {enemy.Damage} damage.");
             }
             else
             {
@@ -133,11 +136,11 @@ namespace InlämninUppgift2C_
                 Console.WriteLine("[1] Attack ");
                 Console.WriteLine("[2] Heal");
                 Console.WriteLine("[3] Run");
-                Console.Write("Choose from the Battle menu: ");
+                Console.Write("Choose from the Battle menu:\n");
 
-                string battleInput = Console.ReadLine();
+                string battelchoice = Console.ReadLine();
 
-                if (!int.TryParse(battleInput, out int battleChoice))
+                if (!int.TryParse(battelchoice, out int battleChoice))
                 {
                     Console.WriteLine("Invalid choice! Please enter a number between 1 and 3.");
                     continue;
@@ -147,25 +150,32 @@ namespace InlämninUppgift2C_
                 {
                     case 1:
 
-                        int PlayerdamageAmount = random.Next(5, player.Damage + 1);
+                        int playerdamageAmount = random.Next(5, player.Damage + 1);
                         int enemyDamageAmount = random.Next(5, enemy.Damage + 1);
+                        int AmountOfGoldReward= random.Next(1, enemy.GoldReward + 1);
 
-                      
-                        player.Attack(enemy);
 
-              
+                        player.Attack(enemy , playerdamageAmount);
+                        Console.WriteLine($"{player.Name} attacks {enemy.Name} for {playerdamageAmount} damage!" +
+                            $"{enemy.Name} has {enemy.HP}/{enemy.MaxHP}");
+                            Console.WriteLine("current HP= {enemy.HP}");
+
+
                         if (enemy.HP <= 0)
                         {
                             Console.WriteLine($"{enemy.Name} has been defeated!");
                             player.AddGold(enemy.GoldReward);
-                            Console.WriteLine($"{player.Name} received {enemy.GoldReward} gold. Total: {player.Gold}");
+                            Console.WriteLine($"{player.Name} received {AmountOfGoldReward} gold. Total: {player.Gold}");
                             break; 
                         }
 
               
-                        enemy.Attack(player);
+                        enemy.Attack(player, enemyDamageAmount);
+                        Console.WriteLine($"{enemy.Name} attacks {player.Name} for {enemyDamageAmount} damage!" +
+                            $"{player.Name} has {player.HP}/{player.MaxHP}");
+                            Console.WriteLine($"Current HP= {player.HP}");
 
-               
+
                         if (player.HP <= 0)
                         {
                             Console.WriteLine($"{player.Name} has been defeated...");
@@ -180,14 +190,12 @@ namespace InlämninUppgift2C_
                     case 2:
                         int healAmount = random.Next(5, 10);
                         player.Heal(healAmount);
-
-             
-                        enemy.Attack(player);
-
-                        break;
+                        Console.WriteLine($"{player.Name} healed for {healAmount} HP. Current HP: {player.HP}/{player.MaxHP}");
+                   
+                     break;
 
                     case 3:
-                        Console.WriteLine($"{player.Name} ran away from the battle!");
+                        Console.WriteLine($"{player.Name} run away from the battle!");
 
                         return;
                     default:
@@ -207,7 +215,7 @@ namespace InlämninUppgift2C_
 
         public void Rest()
         {
-            int healAmount = random.Next(5, 20);
+            int healAmount = random.Next(5, 10);
             Console.WriteLine($"{player.Name} resting and recover health again");
             player.Heal(healAmount);
 

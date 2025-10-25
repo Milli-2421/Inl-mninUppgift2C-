@@ -21,26 +21,23 @@ namespace InlämninUppgift2C_
             GoldReward = goldreward;
             HP = MaxHP;
         }
+
+
         public void TakeDamage(int damage)
         {
-      
             HP -= damage;
             if (HP < 0)
             {
                 HP = 0;
-              
             }
         }
 
-        public virtual void Attack(Player player)
+        public virtual void Attack( Player player, int damage)
         {
-            Console.WriteLine($"{Name} attacks {player.Name} for {Damage} damage!!");
-            player.TakeDamage(Damage);
+         player.TakeDamage(damage);
         }
-     
-        
-           
-         
+                
+       
 
     }
 }

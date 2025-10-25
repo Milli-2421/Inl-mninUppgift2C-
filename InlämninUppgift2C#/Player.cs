@@ -1,7 +1,9 @@
-﻿using InlämninUppgift2C_.InlämninUppgift2C_;
+﻿using InlämninUppgift2C_;
+using InlämninUppgift2C_.InlämninUppgift2C_;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
 using static System.Net.Mime.MediaTypeNames;
@@ -18,7 +20,7 @@ namespace InlämninUppgift2C_
         public int Damage { get; private set; }
         public int HP { get; set; }
         public int Gold { get; set; }
-     
+        static Random random = new Random();
 
         public Player(string name, string classChoice)
         {
@@ -30,21 +32,21 @@ namespace InlämninUppgift2C_
             if (ClassChoice == "warrior")
             {
                 MaxHP = 120;
-                Damage = 40;
+                Damage = 45;
 
             }
             
             else  if (ClassChoice == "mage")
             {
                 MaxHP = 100;
-                Damage = 20;
+                Damage = 40;
 
             }
 
             else
             {
                 MaxHP = 80;
-                Damage = 10;
+                Damage = 35;
 
             }
     
@@ -69,9 +71,7 @@ namespace InlämninUppgift2C_
 
             }         
        
-            
-
-           
+                      
 
         }
         
@@ -97,10 +97,11 @@ namespace InlämninUppgift2C_
         {
             Console.WriteLine("========Player status ========");
             Console.WriteLine($"Name: {Name}");
-            Console.WriteLine($"Player'S class: {ClassChoice}");
-            Console.WriteLine($"Players's HP & max HP: {HP } {MaxHP} ");
-            Console.WriteLine($"Player's Damage: {Damage}");
-            Console.WriteLine($"Player's gold: {Gold}");
+            Console.WriteLine($"Player's  class: {ClassChoice}");
+            Console.WriteLine($"Player's max {MaxHP} ");
+            Console.WriteLine($"Player's  current HP: {HP} / {MaxHP}");
+            Console.WriteLine($"Player's  Damage: {Damage}");
+            Console.WriteLine($"Player's  gold: {Gold}");
             Console.WriteLine("==============================");
 
         }
@@ -119,21 +120,23 @@ namespace InlämninUppgift2C_
             }
             else
             {
-                foreach (var item in Inventory)
+                foreach (Item item in Inventory)
                 {
                     item.ShowInfo();
                 }
             }
-            Console.WriteLine("=====================");
+       
         }
 
 
-        public void Attack(Enemy enemy)
+        public void Attack(Enemy enemy , int damage )
         {
-            Console.WriteLine($"{Name} attacks {enemy.Name} with a strong strike!");
-            enemy.TakeDamage(Damage);
+
+           enemy.TakeDamage(damage);
+
         }
 
     }
 }
+
 

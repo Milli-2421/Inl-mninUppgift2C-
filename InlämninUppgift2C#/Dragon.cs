@@ -8,14 +8,13 @@ namespace InlämninUppgift2C_
 {
     public class Dragon : Enemy
     {
-        public Dragon(string name = "Dragon", int maxHP = 40, int damage = 20, int goldreward = 12) :
+        public Dragon(string name = "Dragon", int maxHP = 80, int damage = 40, int goldreward = 12) :
             base(name, maxHP, damage, goldreward)
         {
         }
-        public override void Attack(Player player)
+        public override void Attack(Player player, int damage )
         {
-            Console.WriteLine($"{Name} breathes fire on {player.Name}! It's super effective!");
-            player.TakeDamage(Damage + 5); 
+            player.TakeDamage(damage);
         }
 
     }
